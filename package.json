@@ -1,13 +1,13 @@
 {
   "name": "cronicas-da-guerra",
-  "version": "0.7.0",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "prebuild": "node scripts/fetch-photo.mjs"
+    "prebuild": "node scripts/fetch-photo.mjs && node scripts/fetch-year-photos.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.0.0",

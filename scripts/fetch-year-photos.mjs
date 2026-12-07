@@ -1,0 +1,4 @@
+import {mkdir,writeFile,stat,readFile} from 'node:fs/promises';
+const photos=JSON.parse(await readFile(new URL('./year-photos.json',import.meta.url),'utf8'));
+await mkdir('public/images',{recursive:true});
+for(const batch of Array.from({length:Math.ceil(Object.keys(photos).length/4)},(_,i)=>Object.entries(photos).slice(i*4,i*4+4))){await Promise.all(batch.map(async ([year,p])=>{const path=`public/images/year-${year}.jpg`;try{if((await stat(path)).size>1000)return}catch{};for(const url of new Set([p.url,p.original].filter(Boolean))){try{const r=await fetch(url,{headers:{'User-Agent':'CronicasDaGuerra/0.8 educational history portal'},signal:AbortSignal.timeout(7000)});if(!r.ok)continue;const b=Buffer.from(await r.arrayBuffer());if(b[0]!==255||b[1]!==216||b.length>15000000)continue;await writeFile(path,b);console.log('Photo saved:',year);return}catch{}}console.warn('Photo unavailable at build:',year)}))}
