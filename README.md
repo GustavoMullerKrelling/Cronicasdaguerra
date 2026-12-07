@@ -1,4 +1,4 @@
-# Crônicas da Guerra — v0.4
+# Crônicas da Guerra — v0.5
 
 Esta pasta transforma o protótipo HTML em uma base de aplicação preparada para produção.
 
@@ -33,3 +33,7 @@ Crie um projeto Supabase e execute `supabase/migrations/001_initial.sql` no SQL 
 Os dados em `data/demo.js` ainda são demonstrativos. A etapa seguinte é trocar esse arquivo por consultas ao Supabase e criar o painel editorial.
 
 Leia `docs/ARQUITETURA.md` para o plano de produção.
+
+
+## Atualização 0.5
+O acervo inicial bilíngue é sempre combinado com edições publicadas. A automação pode retomar edições failed atomicamente; running, review e published continuam protegidas contra duplicação. A publicação continua manual por segurança.
