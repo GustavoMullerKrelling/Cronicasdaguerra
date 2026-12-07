@@ -6,3 +6,90 @@ export const articles=[
 ];
 export const events=articles.map(a=>({year:a.year,month:Number(a.eventDate.slice(5,7)),day:Number(a.eventDate.slice(8)),war:a.war,related:[a.slug],pt:{title:a.pt.title,summary:a.pt.excerpt},en:{title:a.en.title,summary:a.en.excerpt}}));
 export const books=[{key:'longest-day',year:1959,author:'Cornelius Ryan',info:'https://books.google.com/books?q=The+Longest+Day+Cornelius+Ryan',pt:{title:'O Mais Longo dos Dias',note:'História oral sobre o Dia D, baseada em relatos de participantes.'},en:{title:'The Longest Day',note:'An oral history of D-Day based on accounts from participants.'}}];
+
+// Expanded bilingual editorial readings; no dependency on AI availability.
+const extensions=[
+{pt:`## O contexto europeu
+
+Em 1944, a Alemanha enfrentava a pressão soviética no leste e a campanha aliada na Itália. A abertura de uma frente na França ocupada ampliou essa pressão e criou condições para a reconquista de territórios na Europa ocidental. A campanha envolveu forças de diferentes países, e sua história não se resume à ação de um único exército.
+
+## Da chegada à libertação
+
+O desembarque não significou o fim imediato da ocupação. A campanha da Normandia continuou durante o verão, exigindo a manutenção de abastecimentos e a coordenação entre forças aliadas. A libertação de Paris em agosto foi um marco posterior desse processo. Para a população francesa, a perspectiva de liberdade conviveu com perdas, deslocamentos e a destruição causada pelos combates.
+
+## A memória histórica
+
+Estudar o Dia D exige distinguir o acontecimento de 6 de junho da campanha que se seguiu. Fotografias, cartas, registros civis e documentos oficiais permitem observar dimensões diferentes da mesma história. A fotografia de Sargent é especialmente útil para discutir a distância entre uma imagem emblemática e a experiência coletiva que ela representa.`,en:`## The European context
+
+In 1944 Germany faced Soviet pressure in the east and an Allied campaign in Italy. Opening a front in occupied France increased this pressure and created conditions for the recovery of territory in western Europe. Forces from several countries participated, and the campaign cannot be understood through the actions of one army alone.
+
+## From landing to liberation
+
+The landing did not immediately end occupation. The Normandy campaign continued through the summer, requiring sustained supplies and coordination among Allied forces. The liberation of Paris in August was a later milestone in that process. For French civilians, the prospect of freedom existed alongside loss, displacement and destruction.
+
+## Historical memory
+
+Studying D-Day requires distinguishing the events of 6 June from the subsequent campaign. Photographs, letters, civilian records and official documents illuminate different dimensions of the same history. Sargent's photograph is particularly useful for discussing the distance between an iconic image and the collective experience it represents.`},
+{pt:`## As relações entre Japão e Estados Unidos
+
+A crise de dezembro de 1941 deve ser entendida no contexto da expansão japonesa na Ásia e do deterioramento das relações diplomáticas com Washington. A guerra já atingia diferentes continentes, e as decisões tomadas no Pacífico passaram a ter consequências diretas para a Europa.
+
+## A mudança política
+
+Após a declaração de guerra ao Japão em 8 de dezembro, a Alemanha declarou guerra aos Estados Unidos em 11 de dezembro. A participação americana passou a abranger os conflitos no Pacífico e na Europa. A mobilização exigiu mudanças profundas na produção industrial, na organização do trabalho e na vida cotidiana.
+
+## Consequências para a sociedade
+
+O período também expôs contradições da democracia americana. A remoção e o encarceramento de pessoas de ascendência japonesa, inclusive cidadãos dos Estados Unidos, demonstraram como o medo e a discriminação podem afetar direitos civis durante uma guerra. Preservar essa memória é parte indispensável de uma história que não se limita às decisões dos governos.
+
+## Como estudar o episódio
+
+O Memorial da Segunda Guerra Mundial e os registros do National Park Service oferecem caminhos para compreender tanto a transformação política quanto suas consequências sociais. Convém distinguir documentos contemporâneos, testemunhos posteriores e interpretações históricas.`,en:`## Relations between Japan and the United States
+
+The December 1941 crisis must be understood in the context of Japanese expansion in Asia and deteriorating diplomatic relations with Washington. War had already reached several continents, and decisions in the Pacific increasingly had consequences for Europe.
+
+## Political change
+
+After the United States declared war on Japan on 8 December, Germany declared war on the United States on 11 December. American participation now encompassed the Pacific and European conflicts. Mobilization required major changes in industrial production, labor and everyday life.
+
+## Social consequences
+
+The period also exposed contradictions in American democracy. The removal and incarceration of people of Japanese ancestry, including United States citizens, demonstrated how fear and discrimination can undermine civil rights during wartime. Preserving this memory is essential to a history that extends beyond government decisions.
+
+## Studying the event
+
+The World War II Memorial and National Park Service records offer ways to understand political change and its social consequences. Contemporary documents, later testimony and historical interpretations should be distinguished.`},
+{pt:`## Da neutralidade à participação
+
+A posição americana no conflito europeu mudou ao longo dos primeiros anos da guerra. O anúncio alemão de guerra submarina irrestrita em 1917 contribuiu para a ruptura diplomática e para a decisão americana de declarar guerra à Alemanha em abril. A declaração contra a Áustria-Hungria ocorreu somente em dezembro.
+
+## O significado da resolução de dezembro
+
+Uma declaração de guerra estabelece formalmente uma relação entre Estados. Por isso, a resolução de dezembro não deve ser confundida com a entrada inicial dos Estados Unidos no conflito. A distinção permite compreender a formação de alianças, a diplomacia e as diferentes etapas jurídicas da participação americana.
+
+## O fim de um império
+
+Em novembro de 1918, a Áustria-Hungria concluiu um armistício com os Aliados, enquanto diferentes nacionalidades proclamavam sua independência. O fim do império transformou a organização política da Europa Central. A paz posterior precisou lidar com as fronteiras e os interesses dos novos Estados.
+
+## Documentos e interpretação
+
+A coleção do Departamento de Estado americano permite consultar a história diplomática desse período. Ao comparar as declarações de abril e dezembro de 1917 com os acontecimentos de 1918, o leitor percebe que a cronologia jurídica da guerra não é idêntica à cronologia das campanhas militares.`,en:`## From neutrality to participation
+
+The American position on the European conflict changed during the opening years of the war. Germany's announcement of unrestricted submarine warfare in 1917 contributed to the diplomatic rupture and the American declaration of war against Germany in April. The declaration against Austria-Hungary followed only in December.
+
+## The meaning of the December resolution
+
+A declaration of war formally establishes a relationship between states. The December resolution should therefore not be confused with the initial American entry into the conflict. This distinction helps explain alliances, diplomacy and the separate legal stages of American participation.
+
+## The end of an empire
+
+In November 1918 Austria-Hungary concluded an armistice with the Allies while several nationalities proclaimed independence. The empire's collapse transformed the political organization of Central Europe. The subsequent peace had to address the borders and interests of newly established states.
+
+## Documents and interpretation
+
+The United States Department of State's historical collection provides access to the diplomatic history of the period. Comparing the April and December 1917 declarations with the events of 1918 reveals that the legal chronology of war is not identical to that of military campaigns.`}
+];
+articles.forEach((a,i)=>['pt','en'].forEach(l=>{a[l].body+='\n\n'+extensions[i][l]}));
+articles[0].sources.push({title:'Imperial War Museums — D-Day',url:'https://www.iwm.org.uk/history'});
+articles[1].sources.push({title:'National Park Service — Japanese Americans during World War II',url:'https://www.nps.gov/articles/000/timeline-japanese-americans-during-world-war-ii.htm'},{title:'National Park Service — The WWII Home Front',url:'https://www.nps.gov/articles/the-wwii-home-front.htm'});
+articles[2].sources.push({title:'Office of the Historian — Austria',url:'https://history.state.gov/countries/austria'});

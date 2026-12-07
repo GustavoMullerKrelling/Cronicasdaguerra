@@ -2,3 +2,4 @@
 @media(max-width:760px){.hero,.grid,.split,.war-selectors{grid-template-columns:1fr}.hero-image{min-height:270px}.wrap,.article-wrap{padding:20px 16px 50px}.header-inner{padding-left:16px;padding-right:16px}.book{grid-template-columns:105px 1fr}.book-cover{min-height:165px}.section-head{align-items:start;gap:12px;flex-direction:column}}
 
 .hero-image,.story-img{background-color:#524c40}.hero-image{background-image:linear-gradient(0deg,rgba(17,17,15,.72),transparent 58%),url(/images/normandy.jpg),url(https://upload.wikimedia.org/wikipedia/commons/a/a5/Into_the_Jaws_of_Death_23-0455M_edit.jpg)}
+.article-body h2{font:28px/1.2 var(--serif);margin:32px 0 12px}.story h4 a{color:inherit;text-decoration:none}.story h4 a:hover{text-decoration:underline}.article-body p{white-space:pre-line}
