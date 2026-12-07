@@ -1,1 +1,1 @@
-{"crons":[{"path":"/api/cron/editorial?slot=daily","schedule":"0 3 * * *"},{"path":"/api/cron/editorial?slot=news","schedule":"0 12 * * 1,3,5"}]}
+{"crons":[{"path":"/api/cron/editorial?slot=daily","schedule":"0 3 * * *"}]}

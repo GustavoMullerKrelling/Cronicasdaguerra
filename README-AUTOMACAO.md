@@ -1,8 +1,9 @@
-# v0.3 — integração editorial
-1. Instale Node.js compatível com Next 16; npm install; npm run build.
-2. Crie Supabase e execute migrations 001 e 002 no SQL Editor. A tabela editorial_editions é acessível apenas pelo servidor; habilite RLS nas tabelas antigas antes de permitir acesso público.
-3. Configure as variáveis de .env.example na Vercel (segredos nunca no navegador). OPENAI_API_KEY precisa de faturamento ativo. AMAZON_TAG_PT/EN são opcionais; valide links com o programa de afiliados antes de monetizar.
-4. Deploy via Git/Vercel. Configure plano compatível com os agendamentos e duração das funções. Cron diário 03 UTC, notícias seg/qua/sex 12 UTC. Execute manualmente GET /api/cron/editorial?slot=daily com Authorization: Bearer <CRON_SECRET> para testar.
-5. AUTO_PUBLISH=false por segurança inicial. Confira payload e status no Supabase; após validar, habilite true. Para aprovar manualmente, altere status para published apenas após revisão. Em falhas, investigue logs e remova a linha da edição/slot antes de repetir. O bloqueio por chave única evita repetição de chamadas. Jobs interrompidos podem permanecer running.
-6. O revisor IA não garante veracidade, originalidade ou licenciamento. As imagens são candidatas de Commons com metadados; valide direitos e identidade. Google Books fornece metadados, não direitos sobre capas. O filtro de citações é conservador e pode deixar edições sem publicação. A integração usa pesquisa web da Responses API e requer modelo compatível.
-7. Sem banco, o site mostra demonstração; com banco, apenas edições publicadas. Ainda faltam painel autenticado, busca dedicada, consentimento/AdSense, testes de integração e monitoramento. Não houve deploy nem chamadas reais às APIs neste ambiente.
+# v0.4 — Gemini, teste gratuito
+- Preserve o banco atual. Não execute migrations novamente.
+- Vercel: GEMINI_API_KEY (segredo), GEMINI_MODEL (opcional, padrão gemini-3.8-flash; confirme disponibilidade no AI Studio), CRON_SECRET (segredo aleatório de pelo menos 32 caracteres). O código aceita SUPABASE_SERVICE_ROLE_KEY ou SUPABASE_SECRET_KEY. Não habilite faturamento Gemini.
+- Crie CRON_SECRET no servidor antes de testar. GET /api/cron/editorial?slot=daily com Authorization: Bearer <CRON_SECRET>. O cron diário é às 03 UTC, horário aproximado no Hobby. Notícias podem ser executadas manualmente com slot=news; agendamento semanal ainda não instalado.
+- Pesquisa histórica: API de calendário Wikipedia, extratos recuperados e URLs conferidas contra os resultados. Notícias: RSS do Google News (somente pistas, não texto integral). Gemini não usa grounding pago. Wikimedia e Google Books consultados como candidatos; falhas não geram imagens ou livros inventados.
+- Todas as edições ficam em review, inclusive quando AUTO_PUBLISH=true: ainda não há verificação independente suficiente. Revise o payload na tabela editorial_editions antes de alterar status para published. Não publique edições vazias ou com informações não verificadas. Se não houver material suficiente, pode não haver artigo.
+- Uma execução por data/slot; em falha, confira logs antes de remover o registro para repetir. Não há repetição automática de 429. Não exponha segredos.
+- Vercel Hobby somente para testes pessoais não comerciais. Quotas podem mudar. Não há garantia de acesso gratuito permanente nem de produção de dois artigos diariamente.
+- Teste sintático do módulo, sem chamadas reais à API nem build completo. A imagem principal usa outro endereço Commons, não verificado ao vivo.

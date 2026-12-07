@@ -23,7 +23,7 @@ export default async function Home({params}){
  return <>
  <Header locale={locale}/>
  <main className="wrap">{demo&&<p className="notice">{locale==='pt'?'Modo demonstração — banco não configurado.':'Demo mode — database not configured.'}</p>}
-  <section className="hero"><div className="hero-copy"><div className="eyebrow">{t.heroEyebrow}</div><h2>{t.heroTitle}</h2><p>{t.heroText}</p><div className="meta">{t.sourcesNote}</div></div><div className="hero-image"><span className="hero-label">1944 • NORMANDIA</span><div className="hero-caption">{articles[0]?.[locale].title||""}</div></div></section>
+  <section className="hero"><div className="hero-copy"><div className="eyebrow">{t.heroEyebrow}</div><h2>{t.heroTitle}</h2><p>{t.heroText}</p><div className="meta">{t.sourcesNote}</div></div><div className="hero-image"><span className="hero-label">1944 • NORMANDIA</span><div className="hero-caption"><a href="https://commons.wikimedia.org/wiki/File:Into_the_Jaws_of_Death_23-0455M_edit.jpg" style={{color:"inherit"}}>Robert F. Sargent · U.S. Coast Guard / NARA</a></div></div></section>
 
   <section id="artigos"><div className="section-head"><h3>{t.latest}</h3><span>Pesquisa • História • Descobertas</span></div><div className="grid">{articles.map(a=><article className="story" key={a.slug}><div className="story-img" style={{backgroundImage:`linear-gradient(0deg,#302c2566,#302c2511),url(${a.image})`}}><span>{a.year} • {a.war.toUpperCase()}</span></div><div className="story-body"><div className="eyebrow">{a[locale].category}</div><h4>{a[locale].title}</h4><p>{a[locale].excerpt}</p><Link className="read" href={`/${locale}/artigos/${a.slug}`}>{t.read}</Link></div></article>)}</div></section>
 

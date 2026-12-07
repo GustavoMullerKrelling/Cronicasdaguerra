@@ -1,4 +1,4 @@
-# Crônicas da Guerra — v0.2
+# Crônicas da Guerra — v0.4
 
 Esta pasta transforma o protótipo HTML em uma base de aplicação preparada para produção.
 
