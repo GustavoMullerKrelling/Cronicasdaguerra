@@ -5,7 +5,7 @@ export default function Header({locale}){
  return <>
   <div className="topline">{t.edition}</div>
   <header><div className="header-inner"><div className="brand"><div className="brand-kicker">{t.kicker}</div><h1>CRÔNICAS DA GUERRA</h1><p>{t.tagline}</p></div>
-  <nav className="nav"><Link href={`/${locale}`}>{t.home}</Link><a href="#artigos">{t.news}</a><a href="#hoje">{t.today}</a><a href="#guerras">{t.wars}</a><a href="#biblioteca">{t.library}</a></nav></div></header>
+  <nav className="nav"><Link href={`/${locale}`}>{t.home}</Link><a href={`/${locale}#artigos`}>{t.news}</a><a href={`/${locale}#hoje`}>{t.today}</a><a href={`/${locale}#guerras`}>{t.wars}</a><a href={`/${locale}#biblioteca`}>{t.library}</a></nav></div></header>
   <div className="toolbar"><span>REVISTA HISTÓRICA INDEPENDENTE</span><Link className="lang" href={`/${other}`}>{other==='en'?'ENGLISH':'PORTUGUÊS'}</Link></div>
  </>;
 }

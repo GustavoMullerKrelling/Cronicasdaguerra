@@ -93,3 +93,8 @@ articles.forEach((a,i)=>['pt','en'].forEach(l=>{a[l].body+='\n\n'+extensions[i][
 articles[0].sources.push({title:'Imperial War Museums — D-Day',url:'https://www.iwm.org.uk/history'});
 articles[1].sources.push({title:'National Park Service — Japanese Americans during World War II',url:'https://www.nps.gov/articles/000/timeline-japanese-americans-during-world-war-ii.htm'},{title:'National Park Service — The WWII Home Front',url:'https://www.nps.gov/articles/the-wwii-home-front.htm'});
 articles[2].sources.push({title:'Office of the Historian — Austria',url:'https://history.state.gov/countries/austria'});
+
+articles[1].image="https://upload.wikimedia.org/wikipedia/commons/b/ba/USS_Arizona_%28BB-39%29_burning_at_Pearl_Harbor_1941.jpg";
+articles[1].imageMeta={"page": "https://commons.wikimedia.org/wiki/File:USS_Arizona_%28BB-39%29_burning_at_Pearl_Harbor_1941.jpg", "credit": "U.S. Navy / Wikimedia Commons", "license": "Public domain (US government work)"};
+articles[1].sources.push({title:'Office of the Historian — Road to Pearl Harbor',url:'https://history.state.gov/milestones/1937-1945/pearl-harbor'});
+articles[2].sources.push({title:'FRUS — Telegram of December 7, 1917',url:'https://history.state.gov/historicaldocuments/frus1917Supp02v01/d381'},{title:'Office of the Historian — American entry into World War I',url:'https://history.state.gov/milestones/1914-1920/wwi'});
