@@ -1,0 +1,8 @@
+# v0.3 — integração editorial
+1. Instale Node.js compatível com Next 16; npm install; npm run build.
+2. Crie Supabase e execute migrations 001 e 002 no SQL Editor. A tabela editorial_editions é acessível apenas pelo servidor; habilite RLS nas tabelas antigas antes de permitir acesso público.
+3. Configure as variáveis de .env.example na Vercel (segredos nunca no navegador). OPENAI_API_KEY precisa de faturamento ativo. AMAZON_TAG_PT/EN são opcionais; valide links com o programa de afiliados antes de monetizar.
+4. Deploy via Git/Vercel. Configure plano compatível com os agendamentos e duração das funções. Cron diário 03 UTC, notícias seg/qua/sex 12 UTC. Execute manualmente GET /api/cron/editorial?slot=daily com Authorization: Bearer <CRON_SECRET> para testar.
+5. AUTO_PUBLISH=false por segurança inicial. Confira payload e status no Supabase; após validar, habilite true. Para aprovar manualmente, altere status para published apenas após revisão. Em falhas, investigue logs e remova a linha da edição/slot antes de repetir. O bloqueio por chave única evita repetição de chamadas. Jobs interrompidos podem permanecer running.
+6. O revisor IA não garante veracidade, originalidade ou licenciamento. As imagens são candidatas de Commons com metadados; valide direitos e identidade. Google Books fornece metadados, não direitos sobre capas. O filtro de citações é conservador e pode deixar edições sem publicação. A integração usa pesquisa web da Responses API e requer modelo compatível.
+7. Sem banco, o site mostra demonstração; com banco, apenas edições publicadas. Ainda faltam painel autenticado, busca dedicada, consentimento/AdSense, testes de integração e monitoramento. Não houve deploy nem chamadas reais às APIs neste ambiente.

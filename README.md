@@ -1,0 +1,35 @@
+# Crônicas da Guerra — v0.2
+
+Esta pasta transforma o protótipo HTML em uma base de aplicação preparada para produção.
+
+## O que já foi preservado/melhorado
+- identidade visual de revista histórica;
+- PT/EN com URLs próprias (`/pt` e `/en`);
+- seção “Neste dia na história” ligada a dados estruturados;
+- artigos relacionados ao evento;
+- seletores independentes WWI 1914–1918 e WWII 1939–1945;
+- páginas indexáveis por artigo, guerra e ano;
+- livro recomendado com atributo de link patrocinado;
+- `robots` e `sitemap` básicos;
+- schema PostgreSQL/Supabase;
+- endpoint de cron seguro em modo placeholder que **não autopublica**;
+- protótipo original preservado em `/original`.
+
+## Rodar localmente
+Requer Node.js 20.9+.
+
+```bash
+cp .env.example .env.local
+npm install
+npm run dev
+```
+
+Abra `http://localhost:3000` (redireciona para `/pt`).
+
+## Banco
+Crie um projeto Supabase e execute `supabase/migrations/001_initial.sql` no SQL Editor. Depois configure as variáveis do `.env.local`.
+
+## Importante
+Os dados em `data/demo.js` ainda são demonstrativos. A etapa seguinte é trocar esse arquivo por consultas ao Supabase e criar o painel editorial.
+
+Leia `docs/ARQUITETURA.md` para o plano de produção.

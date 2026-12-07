@@ -1,0 +1,17 @@
+CRÔNICAS DA GUERRA — protótipo inicial
+
+Conteúdo:
+- index.html: página inicial responsiva e navegável.
+- Idioma PT/EN com alternância.
+- Pesquisa local nos artigos de demonstração.
+- Seletor de data (interface demonstrativa).
+- Linha do tempo clicável de 1914 a 1945.
+- Seções de notícias, calendário histórico e livro recomendado.
+
+Como visualizar:
+1. Extraia o ZIP.
+2. Abra index.html no Chrome, Edge ou Firefox.
+3. Para publicar, envie os arquivos para uma hospedagem web ou integre o layout ao WordPress.
+
+Importante:
+Este protótipo NÃO está conectado a IA, fontes de notícias, WordPress, banco de dados, Google AdSense ou agendador. A publicação automática exige uma etapa de integração e testes editoriais. O conteúdo é demonstrativo. As imagens usam URLs externas do Wikimedia Commons e dependem da disponibilidade dessas URLs e da verificação das respectivas licenças antes de uso comercial.

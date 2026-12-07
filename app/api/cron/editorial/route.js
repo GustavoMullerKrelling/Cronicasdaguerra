@@ -1,0 +1,3 @@
+import {run,dateLocal} from '../../../../lib/editorial.mjs';
+export const maxDuration=300;
+export async function GET(request){if(!process.env.CRON_SECRET||request.headers.get('authorization')!==`Bearer ${process.env.CRON_SECRET}`)return Response.json({error:'unauthorized'},{status:401});const slot=new URL(request.url).searchParams.get('slot')||'daily';if(!['daily','news'].includes(slot))return Response.json({error:'invalid slot'},{status:400});try{return Response.json(await run(slot,dateLocal()))}catch(e){console.error(e);return Response.json({error:'editorial job failed; check logs'},{status:500})}}
