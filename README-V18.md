@@ -1,0 +1,22 @@
+# Crônicas da Guerra 1.8 — produção por blocos
+
+## Instalação
+Faça backup dos registros editoriais (a exportação do painel é limitada a 100 edições; para backup integral use o Supabase). Extraia o ZIP no repositório preservando `.git` e os arquivos locais de configuração. Commit e push. Não há migração SQL: o estado dos blocos permanece no JSONB editorial_editions.payload. A chave SAMBANOVA_API_KEY já cadastrada em Production será reconhecida após a implantação. Mantenha todos os provedores nos planos gratuitos, sem recarga automática. O código não consegue verificar o plano de faturamento remoto. O OpenRouter continua restrito a preços zero. O SambaNova usa gpt-oss-120b; confirme disponibilidade e franquia na conta. Não publique chaves. O token SambaNova informado expira em 90 dias conforme o cadastro do usuário.
+
+## Teste de aceitação na Vercel
+1. Confirme que a implantação terminou com sucesso. Abra /pt/admin, informe a senha administrativa e carregue o acervo.
+2. Em Diagnóstico, teste os provedores. O teste simples não comprova geração longa.
+3. Em Primeira Guerra > Rascunhos, abra o artigo das Malvinas e clique em Continuar ampliação. NÃO reinicie. As seções da 1.6/1.7 são preservadas; as curtas serão complementadas depois das seções faltantes.
+4. Cada bloco em português fica salvo antes da tradução. A barra conta seções com 250+ palavras em ambos os idiomas; o painel também mostra seções antigas e contagem parcial. Mantenha a página aberta para a sequência de até 40 passos por acionamento; pode pausar ou retomar. Não é um trabalhador autônomo em segundo plano.
+5. Se o modelo indicar falta de evidência, acrescente notas de pesquisa numeradas. O botão Pesquisar fontes complementares usa a API pública da Wikipédia para obter excertos preliminares. Confira a pertinência e as fontes primárias, pois não é verificação histórica. Não mude a ordem das fontes durante a ampliação. A rota persiste o último erro e limita a cinco falhas por artigo/dia, com intervalo de um minuto; isso não é medidor global da franquia.
+6. Após seis seções completas, confira a revisão, fontes, tradução e fotografia. A publicação é manual e mantém o original até aprovação. Se precisar, importe um artigo JSON em Importar JSON (modelo exibido na página) ou edite manualmente. Não há publicação automática de conteúdo sem revisão.
+
+## Mudanças
+- SambaNova, priorizado na produção em blocos; fallback entre os outros provedores, validação de JSON e referências antes de aceitar a resposta; modo JSON da Cloudflare. Limites de tempo por tentativa e proteção contra duplicação exata de blocos.
+- Produção por blocos, persistência do estado e da tradução pendente; preservação de versões e conteúdo anterior. O trabalho é salvo após cada requisição no registro existente, com controle otimista de concorrência. Não há garantia de exclusão mútua entre chamadas de IA de dois navegadores.
+- Pesquisa complementar limitada a excertos públicos, importação JSON, revisão e controle de 1500–2500 palavras por idioma. Uma edição sem geração IA pode receber rascunhos iniciais dos eventos locais documentados. O calendário incompleto continua uma limitação; não inventamos eventos.
+- Ajustes CSS em painel, cards, fotos, busca, artigos e atlas; links públicos e sitemap revisados; sem reestruturação cartográfica de precisão.
+- Workflow GitHub Actions executa testes e build Next.js em push/PR, sujeito às permissões e franquia do GitHub. Não utiliza chaves privadas. O build Vercel continua sendo obrigatório.
+
+## Limitações verificadas
+Não foi possível executar o build completo nem renderizar o site neste ambiente porque as dependências Next/React/Supabase não estão instaladas e o ambiente não tem acesso confiável ao registro npm. Os testes de API usam respostas simuladas; não houve acesso à sua conta Vercel/Supabase. Não há garantia de que as APIs gratuitas respondam nem que todas as imagens/capas carreguem. A pesquisa não verifica automaticamente fatos, direitos autorais ou a equivalência semântica da tradução. Não foi implantado executor autônomo persistente, integração Ollama, banco permanente de pautas, editor WYSIWYG, galeria compartilhada, fronteiras históricas precisas ou 3D real. Não é possível garantir ausência de todos os erros futuros. A camada de publicação mantém a revisão humana obrigatória. Os limites dos provedores e custos dependem das configurações da conta; não habilite planos pagos. A implantação Vercel Hobby destina-se a uso pessoal não comercial: antes de monetizar, escolha hospedagem compatível.
