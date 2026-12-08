@@ -24,7 +24,7 @@ export default async function AtlasPage({params,searchParams}){
   return <>
     <Header locale={locale} path="/atlas" />
     <main className="wrap atlas-page-wrap">
-      <InteractiveWarMap locale={locale} initialWar={initialWar} initialYear={initialYear} />
+      <InteractiveWarMap locale={locale} initialWar={initialWar} initialYear={initialYear} initialEvent={query?.event} />
     </main>
   </>;
 }

@@ -11,5 +11,6 @@ const rows=[
 ['ww2','Max Hastings','Inferno','All Hell Let Loose',2011,'O conflito visto por combatentes e civis.','War through the experiences of combatants and civilians.'],
 ['ww2','Richard Overy','Blood and Ruins','Blood and Ruins',2021,'A guerra em perspectiva imperial e global. Título original.','War in imperial and global perspective.'],
 ['ww2','Primo Levi','É Isto um Homem?','If This Is a Man',1947,'Testemunho da perseguição e do sistema concentracionário nazista.','Testimony of persecution and the Nazi camp system.']];
-export const library=rows.map(([war,author,pt,en,year,notePt,noteEn])=>({war,author,year,pt:{title:pt,note:notePt},en:{title:en,note:noteEn}}));
+const editionIds=["OL8918713M", "OL31034004M", "OL22128830M", "OL18319329M", "OL27547311M", "OL23029545M", "OL25215125M", "OL17200567M", "OL7351249M", "OL25188830M", "OL34194805M", "OL51735118M"];
+export const library=rows.map(([war,author,pt,en,year,notePt,noteEn],i)=>({war,author,year,editionId:editionIds[i],pt:{title:pt,note:notePt},en:{title:en,note:noteEn}}));
 export function amazonUrl(book,locale){const url=new URL('/s',locale==='pt'?'https://www.amazon.com.br':'https://www.amazon.com');url.searchParams.set('k',book[locale].title+' '+book.author);const tag=process.env[locale==='pt'?'AMAZON_TAG_PT':'AMAZON_TAG_EN'];if(tag)url.searchParams.set('tag',tag);return url.toString()}
