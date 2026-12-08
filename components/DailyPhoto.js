@@ -1,0 +1,2 @@
+'use client';import {useState} from 'react';
+export default function DailyPhoto({image,meta,alt,locale}){const [failed,F]=useState(false);return <figure className="lead-photo">{!failed&&<img src={image} alt={alt} onError={()=>F(true)}/>}<figcaption>{failed&&(locale==='pt'?'Imagem no acervo original: ':'Image in the original archive: ')}{alt}{meta&&<> — <a href={meta.page} target="_blank" rel="noopener noreferrer">{meta.credit} · {meta.license}</a></>}</figcaption></figure>}
