@@ -1,3 +1,4 @@
+import {publicCatalog} from '../../../lib/public-catalog';
 import Header from '../../../components/Header';
 import InteractiveWarMap from '../../../components/InteractiveWarMap';
 import {isLocale} from '../../../lib/i18n';
@@ -20,11 +21,11 @@ export default async function AtlasPage({params,searchParams}){
   if(!isLocale(locale)) notFound();
   const query=await searchParams;
   const initialWar = query?.war==='ww1'?'ww1':'ww2';
-  const initialYear = Number(query?.year);
+  const initialYear = Number(query?.year);const {atlas}=await publicCatalog();
   return <>
     <Header locale={locale} path="/atlas" />
     <main className="wrap atlas-page-wrap">
-      <InteractiveWarMap locale={locale} initialWar={initialWar} initialYear={initialYear} initialEvent={query?.event} />
+      <InteractiveWarMap locale={locale} initialWar={initialWar} initialYear={initialYear} initialEvent={query?.event} catalogEvents={atlas} />
     </main>
   </>;
 }

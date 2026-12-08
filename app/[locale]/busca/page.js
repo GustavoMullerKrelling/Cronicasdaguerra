@@ -1,3 +1,4 @@
+import {publicCatalog} from '../../../lib/public-catalog';
 import Header from '../../../components/Header';
 import Link from 'next/link';
 import {content} from '../../../lib/content';
@@ -17,12 +18,12 @@ export default async function Page({params,searchParams}){
   const query=await searchParams;
   const q=typeof query.q==='string'?query.q.slice(0,150):'';
   const n=normalize(q.trim());
-  const {articles,events}=await content();
+  const {articles,events}=await content();const catalog=await publicCatalog();
   const resultPool=[
     ...articles.map(a=>({kind:'article',title:a[locale].title,desc:a[locale].excerpt,body:a[locale].body,url:`/${locale}/artigos/${a.slug}`,image:articleVisual(a)})),
     ...events.map(e=>({kind:'event',title:e[locale].title,desc:e[locale].summary,url:`/${locale}/calendario?date=${String(e.month).padStart(2,'0')}-${String(e.day).padStart(2,'0')}`})),
-    ...atlasEvents.map(e=>({kind:'atlas',title:e[locale],desc:String(e.year),url:`/${locale}/batalhas/${e.id}`})),
-    ...library.map(b=>({kind:'book',title:b[locale].title,desc:b.author+' — '+b[locale].note,url:`/${locale}/biblioteca`})),
+    ...catalog.atlas.map(e=>({kind:'atlas',title:e[locale],desc:String(e.year),url:`/${locale}/batalhas/${e.id}`})),
+    ...catalog.books.map(b=>({kind:'book',title:b[locale].title,desc:b.author+' — '+b[locale].note,url:`/${locale}/biblioteca`})),
   ];
   const matches=n?resultPool.filter(x=>normalize(x.title+' '+x.desc+' '+(x.body||'')).includes(n)):[];
   const featuredArticles=articles.filter(a=>a.kind!=='news').slice(0,3);
@@ -46,7 +47,7 @@ export default async function Page({params,searchParams}){
 
       {!n && <>
         <div className="section-head"><h3>{pt?'Sugestões para começar':'Suggestions to start'}</h3></div>
-        <div className="quick-links">{popularLinks.map(item=><Link key={item.href} className="quick-link" href={item.href}>{item.label}</Link>)}</div>
+        <div className="quick-links">{popularLinks.filter(item=>!item.href.includes("/artigos/")||articles.some(a=>item.href.endsWith("/"+a.slug))).map(item=><Link key={item.href} className="quick-link" href={item.href}>{item.label}</Link>)}</div>
         <div className="section-head"><h3>{pt?'Destaques editoriais':'Editorial highlights'}</h3></div>
         <div className="grid">{featuredArticles.map(a=>{const visual=articleVisual(a); return <article className="story" key={a.slug}>{visual?.image&&<DailyPhoto image={visual.image} meta={visual.imageMeta} alt={visual.imageAlt?.[locale]||a[locale].title} locale={locale} compact/>}<div className="story-body"><div className="eyebrow">{a[locale].category}</div><h4><Link href={`/${locale}/artigos/${a.slug}`}>{a[locale].title}</Link></h4><p>{a[locale].excerpt}</p></div></article>})}</div>
       </>}

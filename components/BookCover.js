@@ -5,7 +5,7 @@ function coverCandidates(book){
   const items=[];
   const push=(url,label,link)=>{if(url&&!items.some(x=>x.url===url))items.push({url,label,link})};
   for(const source of book.coverSources||[]) push(source.url,source.label,source.link);
-  if(book.coverUrl) push(book.coverUrl,'Capa de referência',book.info);
+  if(book.coverUrl) push(book.coverUrl,book.coverCredit||'Capa de referência',book.info);
   if(book.isbn&&/^\d{13}$/.test(String(book.isbn))&&[...String(book.isbn)].reduce((sum,d,i)=>sum+Number(d)*(i%2?3:1),0)%10===0){
     push(`https://covers.openlibrary.org/b/isbn/${book.isbn}-L.jpg?default=false`,'Open Library',book.info);
     push(`https://books.google.com/books/content?vid=ISBN${book.isbn}&printsec=frontcover&img=1&zoom=1&source=gbs_api`,'Google Books',book.info);

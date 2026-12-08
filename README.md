@@ -37,3 +37,6 @@ Leia `docs/ARQUITETURA.md` para o plano de produção.
 
 ## Atualização 0.5
 O acervo inicial bilíngue é sempre combinado com edições publicadas. A automação pode retomar edições failed atomicamente; running, review e published continuam protegidas contra duplicação. A publicação continua manual por segurança.
+
+## Versão 2.0
+Consulte [README-V20.md](README-V20.md) para instalação, automação, validação e rollback.
