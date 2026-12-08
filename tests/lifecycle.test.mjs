@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {transition,visibleArticle,publicArticles} from '../lib/lifecycle.mjs';import {blocks} from '../lib/structure.mjs';
+const a={slug:'one',war:'ww1',pt:{title:'A'},en:{title:'A'},review:{approved:true}};
+test('legacy publication and individual withdrawal',()=>{assert.ok(visibleArticle(a,'published'));const b=transition(a,'published','unpublish');assert.equal(visibleArticle(b,'published'),false);assert.equal(visibleArticle(a,'published'),true)});
+test('trash restores to draft, deletion leaves no text',()=>{const b=transition(a,'published','trash');assert.equal(visibleArticle(b,'published'),false);assert.equal(transition(b,'published','restore').lifecycle,'draft');assert.deepEqual(transition(b,'published','delete'),{slug:'one',war:'ww1',lifecycle:'deleted'});assert.throws(()=>transition(a,'published','delete'))});
+test('tombstone suppresses initial article while preserving other articles',()=>{const b={...a,slug:'two'};assert.deepEqual(publicArticles([{status:'published',payload:{articles:[transition(transition(a,'published','trash'),'published','delete'),b]}}],[a]),[b])});
+test('headings with or without blank line are independent blocks',()=>assert.deepEqual(blocks('Intro\n## Context\nText\n\nMore'),[{text:'Intro'},{heading:'Context'},{text:'Text'},{text:'More'}]));

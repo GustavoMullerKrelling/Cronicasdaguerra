@@ -146,7 +146,7 @@ export default function InteractiveWarMap({locale='pt',initialWar='ww2',initialY
           <p>{eventSummary(focus,locale)}</p>
           <div className="atlas-sidebar-actions">
             <a href={'https://commons.wikimedia.org/w/index.php?search='+encodeURIComponent(focus.en+' '+focus.year)+'&title=Special:MediaSearch&type=image'} target="_blank" rel="noreferrer">{tr('Pesquisar fotografias de arquivo ↗','Search archival photographs ↗')}</a>
-            <p><Link href={`/${locale}/${slugs[focus.en]?'artigos/'+slugs[focus.en]:'batalhas/'+focus.id}`}>{tr('Abrir ficha histórica →','Open historical entry →')}</Link></p>
+            <p><Link href={`/${locale}/batalhas/${focus.id}`}>{tr('Abrir ficha histórica →','Open historical entry →')}</Link></p>
           </div>
         </>}
         <h3>{tr('Acontecimentos do ano','Events this year')} ({events.length})</h3>
