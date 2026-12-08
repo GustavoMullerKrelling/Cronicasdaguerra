@@ -1,3 +1,4 @@
+import {selectedFeature} from '../../lib/management.mjs';
 import BookCover from '../../components/BookCover';
 import DailyPhoto from '../../components/DailyPhoto';
 import Link from 'next/link';
@@ -27,13 +28,13 @@ const sortByRelevance=(items,today)=>items
 export default async function Home({params}){
  const {locale}=await params; if(!isLocale(locale)) notFound(); const t=ui[locale];
  const {articles,events,books,demo}=await content(); const today=localDate(); const month=Number(today.slice(5,7)),day=Number(today.slice(8));
- const todayEventsRaw=events.filter(e=>e.month===month&&e.day===day);
+ const todayEventsRaw=['ww1','ww2'].flatMap(w=>{const pin=selectedFeature(articles,w,today);const candidates=events.filter(e=>e.war===w&&e.month===month&&e.day===day);return pin?candidates.filter(e=>e.related?.includes(pin.slug)):candidates.filter(e=>!e.related?.length||e.related.some(slug=>articles.find(a=>a.slug===slug)?.hideDailyDate!==today));});
  const todayEvents=todayEventsRaw.map(e=>enrichedEvent(e,articles));
  const relatedSlugs=[...new Set(todayEvents.flatMap(e=>e.related||[]))];
  const related=articles.filter(a=>relatedSlugs.includes(a.slug));
- const featuredByDay=sortByRelevance(articles.filter(a=>a.kind!=='news'&&(a.publishedEdition===today||relatedSlugs.includes(a.slug))),today);
+ const featuredByDay=sortByRelevance(articles.filter(a=>a.kind!=='news'&&((a.publishedEdition===today&&a.hideDailyDate!==today)||relatedSlugs.includes(a.slug))),today);
  const featuredArticles=featuredByDay.filter(a=>!relatedSlugs.includes(a.slug));
- const archiveArticles=sortByRelevance(articles.filter(a=>a.kind!=='news'),today).filter(a=>!relatedSlugs.includes(a.slug)&&a.publishedEdition!==today).slice(0,6);
+ const archiveArticles=sortByRelevance(articles.filter(a=>a.kind!=='news'),today).filter(a=>!relatedSlugs.includes(a.slug)&&(a.publishedEdition!==today||a.hideDailyDate===today)).slice(0,6);
  const newsArticles=sortByRelevance(articles.filter(a=>a.kind==='news'),today).slice(0,3);
  const bookPool=library.filter(b=>!todayEvents[0]||b.war===todayEvents[0].war);const book=bookPool[(month*31+day)%bookPool.length]||books[0];
  const tag=process.env[locale==='pt'?'AMAZON_TAG_PT':'AMAZON_TAG_EN'];

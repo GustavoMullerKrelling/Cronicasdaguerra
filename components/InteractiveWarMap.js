@@ -63,7 +63,7 @@ export default function InteractiveWarMap({locale='pt',initialWar='ww2',initialY
   const [tilt,setTilt]=useState(false);
   const [showFlags,setShowFlags]=useState(true);
   const [selected,setSelected]=useState(initial||null);
-  const [search,setSearch]=useState('');
+  const [search,setSearch]=useState('');const [allYears,setAllYears]=useState(false);
   const [badPhoto,setBadPhoto]=useState(false);
   const svg=useRef(null),drag=useRef(null),shell=useRef(null);
   const year=Math.floor(time/12),month=time%12+1,stamp=year*100+month;
@@ -73,6 +73,7 @@ export default function InteractiveWarMap({locale='pt',initialWar='ww2',initialY
   
 
   const events=useMemo(()=>atlasEvents.filter(e=>e.year===year&&(war==='ww1'?e.year<1939:e.year>=1939)&&(type==='all'||type===e.type)&&(region==='all'||region===e.theater)&&(`${e.pt} ${e.en}`.toLowerCase().includes(search.toLowerCase()))),[war,year,type,region,search]);
+  const globalMatches=allYears&&search.trim()?atlasEvents.filter(e=>(war==='ww1'?e.year<1939:e.year>=1939)&&(`${e.pt} ${e.en}`.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(search.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()))).slice(0,30):[];
   const visible=e=>onlyMonth?e.month===month:e.month<=month;
   const focus=events.find(e=>e.id===selected?.id&&visible(e))||events.find(visible)||null;
   const photo=photoForEvent(focus);
@@ -112,11 +113,12 @@ export default function InteractiveWarMap({locale='pt',initialWar='ww2',initialY
       <select aria-label={tr('Região','Region')} value={region} onChange={e=>go(e.target.value)}>{Object.entries(theaterLabels[locale]).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select>
       <select aria-label={tr('Tipo','Type')} value={type} onChange={e=>setType(e.target.value)}><option value="all">{tr('Todos os tipos','All types')}</option>{Object.entries(typeLabels[locale]).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select>
       <input placeholder={tr('Buscar no ano…','Search this year…')} value={search} onChange={e=>setSearch(e.target.value)}/>
-      <button onClick={()=>zoom(.65)}>＋</button>
-      <button onClick={()=>zoom(1.55)}>−</button>
+      <button aria-pressed={allYears} onClick={()=>setAllYears(v=>!v)}>{tr('Buscar em todos os anos','Search all years')}</button><button aria-label={tr('Ampliar mapa','Zoom in')} onClick={()=>zoom(.65)}>＋</button>
+      <button aria-label={tr('Reduzir mapa','Zoom out')} onClick={()=>zoom(1.55)}>−</button>
       <button onClick={()=>setView(regions[region])}>{tr('Centralizar','Reset')}</button>
     </div>
 
+    {allYears&&search.trim()&&<div className='atlas-global-results'><strong>{tr('Resultados na guerra selecionada','Results in selected war')} ({globalMatches.length})</strong>{globalMatches.map(e=><button key={e.id} onClick={()=>{setRegion('all');setType('all');setSearch('');setAllYears(false);setPlaying(false);setTime(e.year*12+e.month-1);setSelected(e);const [x,y]=project(e.lon,e.lat);setView([x-90,y-65,180,130])}}>{e.year} · {e[locale]}</button>)}</div>}
     <div className="atlas-new-grid">
       <div>
         <div className={'atlas-world '+(tilt?'tilted':'')}>
