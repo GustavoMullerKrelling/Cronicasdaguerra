@@ -40,3 +40,6 @@ O acervo inicial bilíngue é sempre combinado com edições publicadas. A autom
 
 ## Versão 2.0
 Consulte [README-V20.md](README-V20.md) para instalação, automação, validação e rollback.
+
+## Versão 2.1 (candidata a homologação)
+Comece por [README-V21.md](README-V21.md). A atualização requer configuração de segurança e uma migração aditiva, além de validação em ambiente real antes de publicar.
