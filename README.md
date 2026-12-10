@@ -1,3 +1,5 @@
+> **Pacote consolidado 2.2.1 (10/12/2026):** instruções prioritárias em [README-V221.md](README-V221.md) e [matriz de validação](docs/MATRIZ-V221-CONSOLIDADA.md). Não utilizar os ZIPs 2.2/2.2.1 anteriores. Build e homologação ainda pendentes.
+
 # Crônicas da Guerra — v0.5
 
 Esta pasta transforma o protótipo HTML em uma base de aplicação preparada para produção.
@@ -43,3 +45,6 @@ Consulte [README-V20.md](README-V20.md) para instalação, automação, validaç
 
 ## Versão 2.1 (candidata a homologação)
 Comece por [README-V21.md](README-V21.md). A atualização requer configuração de segurança e uma migração aditiva, além de validação em ambiente real antes de publicar.
+
+## Atualização 2.2.1
+Consulte [README-V221.md](README-V221.md) e [validação](docs/VALIDACAO-V221.txt).

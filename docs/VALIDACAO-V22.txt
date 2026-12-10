@@ -1,0 +1,484 @@
+Crônicas da Guerra 2.2 — validação local 09/12/2026
+{
+  "parsed": 80,
+  "relativeImports": 209,
+  "errors": []
+}
+
+
+> cronicas-da-guerra@2.2.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: legacy short sections survive, remaining sections and top-ups reach 1500 words
+ok 1 - legacy short sections survive, remaining sections and top-ups reach 1500 words
+  ---
+  duration_ms: 39.444257
+  type: 'test'
+  ...
+# Subtest: Portuguese block survives translation failure without mutating saved work
+ok 2 - Portuguese block survives translation failure without mutating saved work
+  ---
+  duration_ms: 0.818669
+  type: 'test'
+  ...
+# Subtest: translation must preserve citations and block validation rejects truncation
+ok 3 - translation must preserve citations and block validation rejects truncation
+  ---
+  duration_ms: 0.203619
+  type: 'test'
+  ...
+# Subtest: SambaNova endpoint, preferred order and safe fall back on invalid JSON
+ok 4 - SambaNova endpoint, preferred order and safe fall back on invalid JSON
+  ---
+  duration_ms: 27.141562
+  type: 'test'
+  ...
+# Subtest: research keeps citation numbering and only accesses fixed Wikimedia endpoint
+ok 5 - research keeps citation numbering and only accesses fixed Wikimedia endpoint
+  ---
+  duration_ms: 1.473387
+  type: 'test'
+  ...
+# Subtest: 12 books use distinct real edition identifiers
+ok 6 - 12 books use distinct real edition identifiers
+  ---
+  duration_ms: 15.703945
+  type: 'test'
+  ...
+# Atlas records: 146
+# Subtest: Atlas unique identifiers and valid geography
+ok 7 - Atlas unique identifiers and valid geography
+  ---
+  duration_ms: 9.075409
+  type: 'test'
+  ...
+# Subtest: December 8 uses distinct source photograph and Sao Paulo date transition
+ok 8 - December 8 uses distinct source photograph and Sao Paulo date transition
+  ---
+  duration_ms: 37.835851
+  type: 'test'
+  ...
+# Subtest: legacy publication and individual withdrawal
+ok 9 - legacy publication and individual withdrawal
+  ---
+  duration_ms: 1.020134
+  type: 'test'
+  ...
+# Subtest: trash restores to draft, deletion leaves no text
+ok 10 - trash restores to draft, deletion leaves no text
+  ---
+  duration_ms: 1.428441
+  type: 'test'
+  ...
+# Subtest: tombstone suppresses initial article while preserving other articles
+ok 11 - tombstone suppresses initial article while preserving other articles
+  ---
+  duration_ms: 0.474255
+  type: 'test'
+  ...
+# Subtest: headings with or without blank line are independent blocks
+ok 12 - headings with or without blank line are independent blocks
+  ---
+  duration_ms: 0.538589
+  type: 'test'
+  ...
+# Subtest: RSS ignores old items and decodes text
+ok 13 - RSS ignores old items and decodes text
+  ---
+  duration_ms: 4.187061
+  type: 'test'
+  ...
+# Subtest: Google 503 falls back to Bing without AI
+ok 14 - Google 503 falls back to Bing without AI
+  ---
+  duration_ms: 38.116518
+  type: 'test'
+  ...
+# Subtest: Both sources unavailable yields controlled result
+ok 15 - Both sources unavailable yields controlled result
+  ---
+  duration_ms: 0.518739
+  type: 'test'
+  ...
+# Subtest: Duplicate headlines are merged
+ok 16 - Duplicate headlines are merged
+  ---
+  duration_ms: 0.768415
+  type: 'test'
+  ...
+# Subtest: invalid response falls back to next configured provider
+ok 17 - invalid response falls back to next configured provider
+  ---
+  duration_ms: 34.858993
+  type: 'test'
+  ...
+# Subtest: legacy three parts survive and Portuguese is saved independently
+ok 18 - legacy three parts survive and Portuguese is saved independently
+  ---
+  duration_ms: 1.293604
+  type: 'test'
+  ...
+# Subtest: complete expansion assembles six headings; regeneration changes only requested part
+ok 19 - complete expansion assembles six headings; regeneration changes only requested part
+  ---
+  duration_ms: 5.059739
+  type: 'test'
+  ...
+# Subtest: reject short text and invalid citations
+ok 20 - reject short text and invalid citations
+  ---
+  duration_ms: 0.723179
+  type: 'test'
+  ...
+# Subtest: replacement leaves original visible until approved and preserves unrelated article
+ok 21 - replacement leaves original visible until approved and preserves unrelated article
+  ---
+  duration_ms: 0.702979
+  type: 'test'
+  ...
+# Subtest: archive replacement retains original and rejects different date
+ok 22 - archive replacement retains original and rejects different date
+  ---
+  duration_ms: 0.345426
+  type: 'test'
+  ...
+# Subtest: restore a previous version privately
+ok 23 - restore a previous version privately
+  ---
+  duration_ms: 0.560962
+  type: 'test'
+  ...
+# Subtest: scheduled publication remains hidden until date and can be withdrawn when due
+ok 24 - scheduled publication remains hidden until date and can be withdrawn when due
+  ---
+  duration_ms: 27.483123
+  type: 'test'
+  ...
+# Subtest: OpenRouter failure falls back to Cloudflare, no paid OpenRouter model
+ok 25 - OpenRouter failure falls back to Cloudflare, no paid OpenRouter model
+  ---
+  duration_ms: 22.839694
+  type: 'test'
+  ...
+# Subtest: No key leaks in error, missing providers skipped
+ok 26 - No key leaks in error, missing providers skipped
+  ---
+  duration_ms: 0.971732
+  type: 'test'
+  ...
+# Subtest: Manual draft requires bilingual text and legitimate source/image metadata
+ok 27 - Manual draft requires bilingual text and legitimate source/image metadata
+  ---
+  duration_ms: 0.734796
+  type: 'test'
+  ...
+# Subtest: short drafts or missing images cannot be approved
+ok 28 - short drafts or missing images cannot be approved
+  ---
+  duration_ms: 2.256775
+  type: 'test'
+  ...
+# Subtest: complete article clears structural checks
+ok 29 - complete article clears structural checks
+  ---
+  duration_ms: 2.491739
+  type: 'test'
+  ...
+# Subtest: calendar joins the published Japan article to its original event and retains photo
+ok 30 - calendar joins the published Japan article to its original event and retains photo
+  ---
+  duration_ms: 19.222687
+  type: 'test'
+  ...
+# Subtest: partial published revision does not replace public article
+ok 31 - partial published revision does not replace public article
+  ---
+  duration_ms: 1.940471
+  type: 'test'
+  ...
+# Subtest: draft edits apply without requiring publication quality
+ok 32 - draft edits apply without requiring publication quality
+  ---
+  duration_ms: 0.174866
+  type: 'test'
+  ...
+# Subtest: six expansion steps are resumable and preserve public text
+ok 33 - six expansion steps are resumable and preserve public text
+  ---
+  duration_ms: 0.599347
+  type: 'test'
+  ...
+# Subtest: failed section leaves previous progress intact
+ok 34 - failed section leaves previous progress intact
+  ---
+  duration_ms: 0.381098
+  type: 'test'
+  ...
+# Subtest: news discovery queries only the selected war
+ok 35 - news discovery queries only the selected war
+  ---
+  duration_ms: 38.501096
+  type: 'test'
+  ...
+# Subtest: plain text and structured compatibility, malformed JSON is not published as prose
+ok 36 - plain text and structured compatibility, malformed JSON is not published as prose
+  ---
+  duration_ms: 2.022071
+  type: 'test'
+  ...
+# Subtest: 402 causes cooldown and free-policy fallback, default disables SambaNova
+ok 37 - 402 causes cooldown and free-policy fallback, default disables SambaNova
+  ---
+  duration_ms: 21.114628
+  type: 'test'
+  ...
+# Subtest: provider daily limit and 429 retry-after preserved; no credit keys in failures
+ok 38 - provider daily limit and 429 retry-after preserved; no credit keys in failures
+  ---
+  duration_ms: 1.728401
+  type: 'test'
+  ...
+# Subtest: persistent worker stages, saves Portuguese and releases lease after each unit
+ok 39 - persistent worker stages, saves Portuguese and releases lease after each unit
+  ---
+  duration_ms: 19.221986
+  type: 'test'
+  ...
+# Subtest: worker stops on error, preserves previous content and retry timing
+ok 40 - worker stops on error, preserves previous content and retry timing
+  ---
+  duration_ms: 2.340277
+  type: 'test'
+  ...
+# Subtest: worker merge retains concurrent sibling edit instead of overwriting it
+ok 41 - worker merge retains concurrent sibling edit instead of overwriting it
+  ---
+  duration_ms: 1.208119
+  type: 'test'
+  ...
+# Subtest: duplicate detection and stable import IDs, manual topic awaits translation
+ok 42 - duplicate detection and stable import IDs, manual topic awaits translation
+  ---
+  duration_ms: 1.258323
+  type: 'test'
+  ...
+# Subtest: catalog validation and merge preserve or remove chosen entries only
+ok 43 - catalog validation and merge preserve or remove chosen entries only
+  ---
+  duration_ms: 0.732383
+  type: 'test'
+  ...
+# Subtest: pagination excludes coordinator and returns next offset
+ok 44 - pagination excludes coordinator and returns next offset
+  ---
+  duration_ms: 0.53915
+  type: 'test'
+  ...
+# Subtest: manual section replacement preserves the public original and pauses queue
+ok 45 - manual section replacement preserves the public original and pauses queue
+  ---
+  duration_ms: 0.733433
+  type: 'test'
+  ...
+# Subtest: pool excludes paid model identifiers and includes both GPT-OSS
+ok 46 - pool excludes paid model identifiers and includes both GPT-OSS
+  ---
+  duration_ms: 1.74885
+  type: 'test'
+  ...
+# Subtest: OpenRouter paid model blocked before network
+ok 47 - OpenRouter paid model blocked before network
+  ---
+  duration_ms: 0.776217
+  type: 'test'
+  ...
+# Subtest: Cloudflare GPT-OSS uses chat endpoint, low reasoning
+ok 48 - Cloudflare GPT-OSS uses chat endpoint, low reasoning
+  ---
+  duration_ms: 23.613496
+  type: 'test'
+  ...
+# Subtest: shared quota blocks all OpenRouter models
+ok 49 - shared quota blocks all OpenRouter models
+  ---
+  duration_ms: 2.358704
+  type: 'test'
+  ...
+# Subtest: Gemini translation prefers Flash Lite and tracks model separately
+ok 50 - Gemini translation prefers Flash Lite and tracks model separately
+  ---
+  duration_ms: 18.458778
+  type: 'test'
+  ...
+# Subtest: local deadline clock and reserve cross month boundary
+ok 51 - local deadline clock and reserve cross month boundary
+  ---
+  duration_ms: 1.935895
+  type: 'test'
+  ...
+# Subtest: OTP digest bound to revision and action
+ok 52 - OTP digest bound to revision and action
+  ---
+  duration_ms: 0.725973
+  type: 'test'
+  ...
+# Subtest: admin never falls back to cron credential
+ok 53 - admin never falls back to cron credential
+  ---
+  duration_ms: 1.313793
+  type: 'test'
+  ...
+# Subtest: draft with missing image or body never passes ready validation
+ok 54 - draft with missing image or body never passes ready validation
+  ---
+  duration_ms: 0.730249
+  type: 'test'
+  ...
+# Subtest: legacy English-only queued write resumes translation of metadata first
+ok 55 - legacy English-only queued write resumes translation of metadata first
+  ---
+  duration_ms: 0.742557
+  type: 'test'
+  ...
+# Subtest: supplemental images stay unpublished until approval
+ok 56 - supplemental images stay unpublished until approval
+  ---
+  duration_ms: 0.301361
+  type: 'test'
+  ...
+# Subtest: sanitizer strips known secret values and Bearer strings
+ok 57 - sanitizer strips known secret values and Bearer strings
+  ---
+  duration_ms: 0.623263
+  type: 'test'
+  ...
+# Subtest: no new future edition while a daily article is unfinished
+ok 58 - no new future edition while a daily article is unfinished
+  ---
+  duration_ms: 14.24619
+  type: 'test'
+  ...
+# Subtest: future and old expansion blocked when both due articles cooling down
+ok 59 - future and old expansion blocked when both due articles cooling down
+  ---
+  duration_ms: 0.360938
+  type: 'test'
+  ...
+# Subtest: oldest overdue wins against current or future work in same war
+ok 60 - oldest overdue wins against current or future work in same war
+  ---
+  duration_ms: 0.336002
+  type: 'test'
+  ...
+# Subtest: alternate eligible wars based on last saved step, not provider or row ordering
+ok 61 - alternate eligible wars based on last saved step, not provider or row ordering
+  ---
+  duration_ms: 0.133105
+  type: 'test'
+  ...
+# Subtest: prepare missing counterpart of current edition without replacing saved sibling
+ok 62 - prepare missing counterpart of current edition without replacing saved sibling
+  ---
+  duration_ms: 0.999173
+  type: 'test'
+  ...
+# Subtest: new edition admitted only after production handoff, reserve counts validated texts not placeholders
+ok 63 - new edition admitted only after production handoff, reserve counts validated texts not placeholders
+  ---
+  duration_ms: 0.771139
+  type: 'test'
+  ...
+# Subtest: legacy automated transient pause recoverable, manual pauses remain untouched
+ok 64 - legacy automated transient pause recoverable, manual pauses remain untouched
+  ---
+  duration_ms: 0.602782
+  type: 'test'
+  ...
+# Subtest: temporary repeated provider errors back off but do not permanently pause or erase content
+ok 65 - temporary repeated provider errors back off but do not permanently pause or erase content
+  ---
+  duration_ms: 2.964741
+  type: 'test'
+  ...
+# Subtest: nontransient repeated error needs manual review
+ok 66 - nontransient repeated error needs manual review
+  ---
+  duration_ms: 1.177975
+  type: 'test'
+  ...
+# Subtest: neuron rates differ by model and reconciliation uses returned token counts
+ok 67 - neuron rates differ by model and reconciliation uses returned token counts
+  ---
+  duration_ms: 0.627409
+  type: 'test'
+  ...
+# Subtest: preserve old same-day quota and do not make a network call if budget exhausted
+ok 68 - preserve old same-day quota and do not make a network call if budget exhausted
+  ---
+  duration_ms: 1.579182
+  type: 'test'
+  ...
+# Subtest: reserve persisted before network, then measured even on validation failure
+ok 69 - reserve persisted before network, then measured even on validation failure
+  ---
+  duration_ms: 16.69076
+  type: 'test'
+  ...
+# Subtest: failed persistence prevents all calls
+ok 70 - failed persistence prevents all calls
+  ---
+  duration_ms: 0.362491
+  type: 'test'
+  ...
+# Subtest: unknown usage retains conservative reservation; prior day resets only with new accounting
+ok 71 - unknown usage retains conservative reservation; prior day resets only with new accounting
+  ---
+  duration_ms: 0.627068
+  type: 'test'
+  ...
+# Subtest: fallback only after 45 minutes without primary completion and shared lock prevents overlapping batches
+ok 72 - fallback only after 45 minutes without primary completion and shared lock prevents overlapping batches
+  ---
+  duration_ms: 0.233072
+  type: 'test'
+  ...
+# Subtest: monitor includes both wars and actual priority without leaking input prompts
+ok 73 - monitor includes both wars and actual priority without leaking input prompts
+  ---
+  duration_ms: 0.376441
+  type: 'test'
+  ...
+# Subtest: duplicate guard matches normalized titles but never conflates adjacent distinct events automatically
+ok 74 - duplicate guard matches normalized titles but never conflates adjacent distinct events automatically
+  ---
+  duration_ms: 0.427166
+  type: 'test'
+  ...
+# Subtest: archive contingency selects only approved public content supplied by public catalog, never draft
+ok 75 - archive contingency selects only approved public content supplied by public catalog, never draft
+  ---
+  duration_ms: 0.16446
+  type: 'test'
+  ...
+# Subtest: research obtains longer extracts from fixed endpoint, preserves source ordering, no repeated extract
+ok 76 - research obtains longer extracts from fixed endpoint, preserves source ordering, no repeated extract
+  ---
+  duration_ms: 1.245043
+  type: 'test'
+  ...
+1..76
+# tests 76
+# suites 0
+# pass 76
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 476.142924
+
+Build Next.js: NÃO executado. Instalação de dependências falhou:
+npm error code EAI_AGAIN
+npm error syscall getaddrinfo
+npm error errno EAI_AGAIN
+npm error request to https://registry.npmjs.org/@supabase%2fsupabase-js failed, reason: getaddrinfo EAI_AGAIN registry.npmjs.org

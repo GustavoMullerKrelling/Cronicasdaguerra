@@ -4,6 +4,7 @@ on:
   schedule:
     - cron: '7,22,37,52 * * * *'
     - cron: '17 * * * *'
+    - cron: '11,41 * * * *'
 permissions:
   contents: read
 concurrency:
@@ -11,14 +12,15 @@ concurrency:
   cancel-in-progress: false
 jobs:
   run:
-    if: ${{ vars.EDITORIAL_WORKER_ENABLED == 'true' && (github.event_name == 'workflow_dispatch' || (vars.EDITORIAL_FAST_MODE == 'true' && github.event.schedule == '7,22,37,52 * * * *') || (vars.EDITORIAL_FAST_MODE != 'true' && github.event.schedule == '17 * * * *')) }}
+    if: ${{ (vars.EDITORIAL_WORKER_ENABLED == 'true' && (github.event_name == 'workflow_dispatch' || (vars.EDITORIAL_FAST_MODE == 'true' && github.event.schedule == '7,22,37,52 * * * *') || (vars.EDITORIAL_FAST_MODE != 'true' && github.event.schedule == '17 * * * *'))) || (vars.EDITORIAL_BACKUP_ENABLED == 'true' && vars.EDITORIAL_WORKER_ENABLED != 'true' && github.event.schedule == '11,41 * * * *') }}
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
       - name: Process persistent queue
         env:
           CRON_SECRET: ${{ secrets.EDITORIAL_CRON_SECRET }}
+          CDG_SOURCE: ${{ github.event.schedule == '11,41 * * * *' && 'github-backup' || 'github' }}
         run: |
           set -o pipefail
           test -n "$CRON_SECRET"
-          curl --fail --silent --show-error --max-time 280 -H "Authorization: Bearer $CRON_SECRET" 'https://cronicasdaguerra.vercel.app/api/cron/editorial?slot=worker' | python3 -c 'import json,sys; d=json.load(sys.stdin); print(json.dumps({"steps":d.get("steps",[]),"maintenance_errors":len((d.get("report") or {}).get("errors",[]))},ensure_ascii=False))'
+          curl --fail --silent --show-error --max-time 280 -H "Authorization: Bearer $CRON_SECRET" "https://cronicasdaguerra.vercel.app/api/cron/editorial?slot=worker&source=$CDG_SOURCE" | python3 -c 'import json,sys; d=json.load(sys.stdin); print(json.dumps({"steps":d.get("steps",[]),"maintenance_errors":len((d.get("report") or {}).get("errors",[]))},ensure_ascii=False))'

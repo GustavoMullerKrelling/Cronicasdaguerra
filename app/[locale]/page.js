@@ -1,5 +1,6 @@
 import {publicCatalog} from '../../lib/public-catalog';
 import world from '../../data/world-map.json';
+import {selectArchiveFallback} from '../../lib/contingency22.mjs';
 import {selectedFeature} from '../../lib/management.mjs';
 import BookCover from '../../components/BookCover';
 import DailyPhoto from '../../components/DailyPhoto';
@@ -36,7 +37,9 @@ export default async function Home({params}){
  const related=articles.filter(a=>relatedSlugs.includes(a.slug));
  const featuredByDay=sortByRelevance(articles.filter(a=>a.kind!=='news'&&((a.publishedEdition===today&&a.hideDailyDate!==today)||relatedSlugs.includes(a.slug))),today);
  const featuredArticles=featuredByDay.filter(a=>!relatedSlugs.includes(a.slug));
- const archiveArticles=sortByRelevance(articles.filter(a=>a.kind!=='news'),today).filter(a=>!relatedSlugs.includes(a.slug)&&(a.publishedEdition!==today||a.hideDailyDate===today)).slice(0,6);
+ const covered=new Set([...featuredByDay,...related].filter(a=>a.eventDate?.slice(5)===today.slice(5)).map(a=>a.war));
+ const fallback=['ww1','ww2'].filter(w=>!covered.has(w)).map(w=>selectArchiveFallback(articles,w,today,[...relatedSlugs,...featuredArticles.map(a=>a.slug)])).filter(Boolean);
+ const archiveArticles=sortByRelevance(articles.filter(a=>a.kind!=='news'),today).filter(a=>!relatedSlugs.includes(a.slug)&&!fallback.some(x=>x.slug===a.slug)&&(a.publishedEdition!==today||a.hideDailyDate===today)).slice(0,6);
  const newsArticles=sortByRelevance(articles.filter(a=>a.kind==='news'),today).slice(0,3);
  const {books:catalogBooks}=await publicCatalog();const bookPool=catalogBooks.filter(b=>!todayEvents[0]||b.war===todayEvents[0].war);const book=bookPool[(month*31+day)%bookPool.length]||catalogBooks[0];
  const tag=process.env[locale==='pt'?'AMAZON_TAG_PT':'AMAZON_TAG_EN'];
@@ -60,6 +63,8 @@ export default async function Home({params}){
     <div className="section-head"><h3>{locale==='pt'?'Artigos do dia':'Today’s articles'}</h3><span>{locale==='pt'?'seleção editorial':'editorial selection'}</span></div>
     <div className="grid">{featuredArticles.map(a=>{const visual=articleVisual(a); return <article className="story" key={a.slug}><div className="story-img">{<DailyPhoto image={visual?.image} meta={visual?.imageMeta} alt={visual?.imageAlt?.[locale]||a[locale].title} locale={locale} compact/>}<span>{a.year} • {a.war.toUpperCase()}</span></div><div className="story-body"><div className="eyebrow">{a[locale].category}</div><h4><Link href={`/${locale}/artigos/${a.slug}`}>{a[locale].title}</Link></h4><p>{a[locale].excerpt}</p><Link className="read" href={`/${locale}/artigos/${a.slug}`}>{t.read}</Link></div></article>})}</div>
   </section>
+
+  {fallback.length>0&&<section><div className="section-head"><h3>{locale==='pt'?'Seleção do acervo enquanto a edição é preparada':'From the archive while the edition is prepared'}</h3></div><p>{locale==='pt'?'Artigos anteriormente publicados e aprovados. Não são novas publicações de hoje.':'Previously published and approved articles, not new articles for today.'}</p><div className="grid">{fallback.map(a=>{const visual=articleVisual(a);return <article className="story" key={a.slug}><div className="story-img"><DailyPhoto image={visual?.image} meta={visual?.imageMeta} alt={a[locale].title} locale={locale} compact/><span>{a.year} • {a.war.toUpperCase()}</span></div><div className="story-body"><h4><Link href={`/${locale}/artigos/${a.slug}`}>{a[locale].title}</Link></h4><p>{a[locale].excerpt}</p><Link className="read" href={`/${locale}/artigos/${a.slug}`}>{t.read}</Link></div></article>})}</div></section>}
 
   <section id="artigos"><div className="section-head"><h3>{locale==='pt'?'Acervo histórico':'Historical archive'}</h3><span>{locale==='pt'?'artigos, dossiês e contexto':'articles, dossiers and context'}</span></div><div className="archive-tabs"><Link href={`/${locale}/acervo?war=ww1`}>{t.ww1} →</Link><Link href={`/${locale}/acervo?war=ww2`}>{t.ww2} →</Link></div><div className="grid">{archiveArticles.map(a=>{const visual=articleVisual(a); return <article className="story" key={a.slug}><div className="story-img">{<DailyPhoto key={a.slug} image={visual?.image} meta={visual?.imageMeta} alt={visual?.imageAlt?.[locale]||a[locale].title} locale={locale} compact/>}<span>{a.year} • {a.war.toUpperCase()}</span></div><div className="story-body"><div className="eyebrow">{a[locale].category}</div><h4><Link href={`/${locale}/artigos/${a.slug}`}>{a[locale].title}</Link></h4><p>{a[locale].excerpt}</p><Link className="read" href={`/${locale}/artigos/${a.slug}`}>{t.read}</Link></div></article>})}</div></section>
 
